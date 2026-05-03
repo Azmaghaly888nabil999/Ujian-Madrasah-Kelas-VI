@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Style untuk Laporan yang Bisa Dicetak */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; border: 1px solid #000; padding: 20px; }
+      .no-print { display: none; }
+    }
+    .container { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+    input, select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    .btn { background: #28a745; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="registrationForm">
+      <h3>Identitas Siswa</h3>
+      <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      <input type="number" id="nisn" placeholder="NISN" required>
+      <select id="kelas">
+        <option value="">Pilih Kelas</option>
+        <option value="6A">Kelas 6A</option>
+        <option value="6B">Kelas 6B</option>
+      </select>
+      <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+    </div>
+
+    <div id="quizArea" style="display:none;">
+      </div>
+
+    <div id="resultArea" style="display:none;">
+      <div id="printArea">
+        <h2 style="text-align:center;">LAPORAN HASIL ASESMEN MADRASAH</h2>
+        <p style="text-align:center;">Mata Pelajaran: IPAS | TP 2025/2026</p>
+        <hr>
+        <table style="width:100%">
+          <tr><td><strong>Nama</strong></td><td>: <span id="resNama"></span></td></tr>
+          <tr><td><strong>NISN</strong></td><td>: <span id="resNisn"></span></td></tr>
+          <tr><td><strong>Kelas</strong></td><td>: <span id="resKelas"></span></td></tr>
+          <tr><td><strong>Skor Akhir</strong></td><td>: <span id="resSkor" style="font-size:20px; color:red;"></span> / 100</td></tr>
+        </table>
+        <p style="margin-top:30px; text-align:right;">Jombang, <span id="resTanggal"></span><br><br><br>(...........................)</p>
+      </div>
+      <button class="btn no-print" onclick="window.print()">Cetak Hasil & Lapor ke Guru</button>
+    </div>
+  </div>
+
+  <script>
+    let studentData = {};
+
+    function startQuiz() {
+      studentData.nama = document.getElementById('nama').value;
+      studentData.nisn = document.getElementById('nisn').value;
+      studentData.kelas = document.getElementById('kelas').value;
+
+      if(studentData.nama && studentData.nisn && studentData.kelas) {
+        document.getElementById('registrationForm').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'block';
+      } else {
+        alert("Mohon lengkapi identitas Anda!");
+      }
+    }
+
+    function showFinalResult(score) {
+      document.getElementById('quizArea').style.display = 'none';
+      document.getElementById('resultArea').style.display = 'block';
+      
+      document.getElementById('resNama').innerText = studentData.nama;
+      document.getElementById('resNisn').innerText = studentData.nisn;
+      document.getElementById('resKelas').innerText = studentData.kelas;
+      document.getElementById('resSkor').innerText = score;
+      document.getElementById('resTanggal').innerText = new Date().toLocaleDateString('id-ID');
+    }
+  </script>
+</body>
+</html>
